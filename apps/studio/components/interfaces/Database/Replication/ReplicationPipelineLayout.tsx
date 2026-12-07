@@ -93,7 +93,7 @@ export const ReplicationPipelineLayout = ({ children }: PropsWithChildren) => {
   const navigate = useNavigate()
   const { ref: projectRef, pipelineId } = useParams()
   const clusterId = useUrlReplicationClusterId()
-  const { clusters, hasMultipleRegions } = useReplicationClusters()
+  const { clusters } = useReplicationClusters()
   const region = clusters.find(
     (cluster) => (cluster.isDefault ? undefined : cluster.clusterId) === clusterId
   )
@@ -336,7 +336,7 @@ export const ReplicationPipelineLayout = ({ children }: PropsWithChildren) => {
                     <span>{destinationType ?? pipeline?.destination_name ?? 'Unknown'}</span>
                   )}
                 </span>
-                {hasMultipleRegions && region && (
+                {region?.regionName && (
                   <>
                     <span aria-hidden className="text-foreground-lighter">
                       &middot;
@@ -344,7 +344,7 @@ export const ReplicationPipelineLayout = ({ children }: PropsWithChildren) => {
                     <span className="inline-flex items-center gap-1 text-foreground-light">
                       <span>Pipeline region:</span>
                       {region.regionCode && (
-                        <RegionFlag className="w-4" region={region.regionCode} />
+                        <RegionFlag className="w-4 shrink-0" region={region.regionCode} />
                       )}
                       <span>
                         {region.regionCode
