@@ -76,7 +76,7 @@ const PIPELINE_DISPLAY_STATES: Record<PipelineDisplayStateKey, PipelineDisplaySt
     key: 'starting',
     label: 'Starting',
     title: 'Starting pipeline',
-    message: 'Starting the pipeline. Replication will resume once running.',
+    message: 'Starting the pipeline. Replication will resume once it’s running.',
     badge: 'Starting',
     type: 'loading',
   },
@@ -92,7 +92,7 @@ const PIPELINE_DISPLAY_STATES: Record<PipelineDisplayStateKey, PipelineDisplaySt
     key: 'failed',
     label: 'Failed',
     title: 'Pipeline failed',
-    message: 'Replication has encountered an error',
+    message: 'Replication has encountered an error.',
     badge: 'Failed',
     type: 'failure',
   },
@@ -100,7 +100,7 @@ const PIPELINE_DISPLAY_STATES: Record<PipelineDisplayStateKey, PipelineDisplaySt
     key: 'stopped',
     label: 'Stopped',
     title: 'Pipeline stopped',
-    message: 'Replication is stopped. Start the pipeline to resume data synchronization.',
+    message: 'Replication is stopped. Start the pipeline to resume syncing data.',
     badge: 'Stopped',
     type: 'idle',
   },
@@ -108,7 +108,7 @@ const PIPELINE_DISPLAY_STATES: Record<PipelineDisplayStateKey, PipelineDisplaySt
     key: 'running',
     label: 'Running',
     title: 'Pipeline running',
-    message: 'Replication is active and processing changes',
+    message: 'Replication is active and processing changes.',
     badge: 'Running',
     type: 'success',
   },
@@ -116,7 +116,7 @@ const PIPELINE_DISPLAY_STATES: Record<PipelineDisplayStateKey, PipelineDisplaySt
     key: 'unknown',
     label: 'Unknown',
     title: 'Pipeline status unknown',
-    message: 'Unable to determine pipeline status',
+    message: 'We can’t determine whether replication is running.',
     badge: 'Unknown',
     type: 'idle',
   },
@@ -124,7 +124,8 @@ const PIPELINE_DISPLAY_STATES: Record<PipelineDisplayStateKey, PipelineDisplaySt
     key: 'deleting',
     label: 'Deleting',
     title: 'Deleting pipeline',
-    message: 'Stopping and deleting the pipeline. It disappears from the list once it is gone.',
+    message:
+      'Stopping replication and deleting the pipeline. It will disappear from the list once deletion finishes.',
     badge: 'Deleting',
     type: 'loading',
   },
@@ -133,7 +134,7 @@ const PIPELINE_DISPLAY_STATES: Record<PipelineDisplayStateKey, PipelineDisplaySt
     label: 'Creating',
     title: 'Creating pipeline',
     message:
-      "This pipeline is still being set up, so it can't be started or changed yet. If it stays like this, delete it and create it again.",
+      'Still being set up, so it can’t be started or changed yet. If it stays like this, delete it and create it again.',
     badge: 'Creating',
     type: 'loading',
   },
@@ -142,7 +143,7 @@ const PIPELINE_DISPLAY_STATES: Record<PipelineDisplayStateKey, PipelineDisplaySt
     label: 'Deleting',
     title: 'Deleting pipeline',
     message:
-      "This pipeline is being deleted, so it can't be started or changed. If it stays like this, delete it again.",
+      'Being deleted, so it can’t be started or changed. If it stays like this, try deleting it again.',
     badge: 'Deleting',
     type: 'loading',
   },
@@ -151,7 +152,7 @@ const PIPELINE_DISPLAY_STATES: Record<PipelineDisplayStateKey, PipelineDisplaySt
     label: 'Moving',
     title: 'Moving pipeline',
     message:
-      'This pipeline is moving to another region. Changes are paused until the move finishes.',
+      'Moving to another region. You can’t change pipeline settings until the move finishes.',
     badge: 'Moving',
     type: 'loading',
   },
@@ -159,8 +160,7 @@ const PIPELINE_DISPLAY_STATES: Record<PipelineDisplayStateKey, PipelineDisplaySt
     key: 'moved',
     label: 'Moved',
     title: 'Pipeline moved',
-    message:
-      'This pipeline moved to another region. This copy is left over from the move and is removed separately.',
+    message: 'Moved to another region. The copy in the previous region is removed separately.',
     badge: 'Moved',
     type: 'idle',
   },
@@ -169,7 +169,7 @@ const PIPELINE_DISPLAY_STATES: Record<PipelineDisplayStateKey, PipelineDisplaySt
     label: 'Unknown',
     title: 'Pipeline state unknown',
     message:
-      "We can't tell what state this pipeline is in, so it can't be changed. Contact support if this doesn't clear up.",
+      'We can’t tell what state the pipeline is in, so it can’t be changed. Contact support if this doesn’t clear up.',
     badge: 'Unknown',
     type: 'attention',
   },
@@ -182,7 +182,7 @@ const RUNNING_STATUS_NAMES: (PipelineStatusName | undefined)[] = [
   PipelineStatusName.FAILED,
 ]
 
-const STILL_RUNNING = " It's still running, and deleting it stops it first."
+const STILL_RUNNING = ' It’s still running. Deleting it stops replication first.'
 
 /**
  * The status shown for a pipeline the platform is creating, deleting or moving. It wins over the

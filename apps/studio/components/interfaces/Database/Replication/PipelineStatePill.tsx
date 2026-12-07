@@ -72,7 +72,7 @@ export const PipelineStatePill = ({
   if (shouldShowError) {
     tooltipMessage = `Unable to retrieve status: ${error?.message}`
   } else if (shouldShowLogsHint) {
-    tooltipMessage = `${message}. Check the logs for more information.`
+    tooltipMessage = `${message} Check the logs for more information.`
   }
 
   return (
