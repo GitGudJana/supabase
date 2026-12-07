@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
+import { useNavigate } from '@tanstack/react-router'
 import { useParams } from 'common'
 import { ChevronRightIcon, MinusIcon } from 'lucide-react'
-import { useRouter } from 'next/router'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { cn, TableCell, TableRow } from 'ui'
@@ -56,7 +56,7 @@ export const DestinationRow = ({
   pipelineRegion,
   lifecycleState: lifecycleStateAcrossClusters,
 }: DestinationRowProps) => {
-  const router = useRouter()
+  const navigate = useNavigate()
   const { ref: projectRef } = useParams()
   const [showDeleteDestinationForm, setShowDeleteDestinationForm] = useState(false)
   const [showUpdateVersionModal, setShowUpdateVersionModal] = useState(false)
@@ -131,7 +131,7 @@ export const DestinationRow = ({
   const handleNavigation = pipeline
     ? createNavigationHandler(
         `/project/${projectRef}/database/pipelines/${pipeline.id}${clusterId ? `?cluster_id=${encodeURIComponent(clusterId)}` : ''}`,
-        router
+        navigate
       )
     : undefined
 
